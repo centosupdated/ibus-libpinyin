@@ -2,7 +2,7 @@
 
 Name:       ibus-libpinyin
 Version:    1.10.0
-Release:    1%{?dist}
+Release:    2%{?dist}
 Summary:    Intelligent Pinyin engine based on libpinyin for IBus
 License:    GPLv2+
 Group:      System Environment/Libraries
@@ -11,6 +11,7 @@ Source0:    http://downloads.sourceforge.net/libpinyin/ibus-libpinyin/%{name}-%{
 %if %snapshot
 Patch0:     ibus-libpinyin-1.10.x-head.patch
 %endif
+Patch1:     ibus-libpinyin-fixes-period-and-comma-handling.patch
 
 Requires:       python3-gobject
 Requires:       ibus >= 1.5.11
@@ -42,6 +43,7 @@ input method based on libpinyin for IBus.
 %if %snapshot
 %patch0 -p1 -b .head
 %endif
+%patch1 -p1 -b .period
 
 %build
 %configure --disable-static \
@@ -87,6 +89,10 @@ make install DESTDIR=$RPM_BUILD_ROOT INSTALL="install -p"
 %{_datadir}/ibus/component/*
 
 %changelog
+* Tue Oct 27 2020 Peng Wu <pwu@redhat.com> - 1.10.0-2
+- Fixes period and comma handling
+- Resolves: #1857750
+
 * Tue Apr 17 2018 Peng Wu <pwu@redhat.com> - 1.10.0-1
 - Update to 1.10.0
 - bug fixes
